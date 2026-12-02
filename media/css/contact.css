@@ -1,0 +1,50 @@
+#contact {
+    margin: 72px auto;
+    max-width: 680px;
+    padding: 32px 24px;
+}
+
+.contact-card {
+    padding: 28px;
+    background: rgba(15, 23, 42, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.24);
+    backdrop-filter: blur(20px);
+}
+
+.contact-card h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.contact-card p {
+    margin: 12px 0 22px;
+}
+
+.contact-email {
+    display: inline-block;
+    padding: 12px 18px;
+    color: white;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    transition: background-color 180ms ease, color 180ms ease,
+        transform 180ms ease;
+}
+
+.contact-email:hover,
+.contact-email:focus-visible {
+    color: black;
+    background: rgba(255, 255, 255, 0.85);
+    outline: none;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
+    #contact {
+        margin: 40px auto;
+        padding: 24px 16px;
+    }
+}

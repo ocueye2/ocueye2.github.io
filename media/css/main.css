@@ -1,0 +1,215 @@
+/* Hello person taking a peek at my css */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    
+    /* backround stuff */
+    background: linear-gradient(135deg, #020617 0%, #0b2545 45%, #0ea5e9 100%);
+
+    /*lock background*/
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+/* nav css */ 
+
+    nav {
+        transition: all .3s ease-in-out;
+        display: flex;
+        z-index: 99999;
+
+        /* alignment */
+        position: fixed;
+        left: 50%;
+        top: 20px;
+        transform: translateX(-50%);
+        
+
+
+        /* border config */
+        border-style: solid;
+        border-width: 10px;
+        border-radius: 20px;
+        border-color: rgba(255, 255, 255, 0.19);
+
+        /* center align */
+        margin-left: auto;
+        margin-right: auto;
+        max-width: fit-content;
+
+        /* transperent background*/
+        background-color: rgba(45, 44, 44, 0.511);
+        backdrop-filter: blur(20px);
+
+    }
+
+    .subselect{
+        border-radius: 10px;
+        color: white;
+        display: block;
+        padding: 10px 14px;
+        text-decoration: none;
+        transition: background-color .2s ease-in-out, color .2s ease-in-out;
+    }
+
+    nav .select:hover .subselect,
+    nav .select:focus-within .subselect {
+        color: white;
+    }
+
+    nav .select{
+
+        padding: 20px;
+        border-radius: 20px;
+
+
+        /* link formating remove*/
+        text-decoration: none;
+        color: white;
+
+        /* base transiton */
+        transform: scale(100%);
+        transition: all .2s ease-in-out
+    }
+
+    nav .select:hover{
+        transform: scale(120%);
+        transition: all .3s ease-in-out;
+
+        /* color */
+        background-color: rgb(254, 254, 254);
+        color: black;
+
+    }
+    nav .select:active{
+        transform: scale(90%);
+        transition: all .3s ease-in-out;
+
+        /* color */
+        background-color: rgb(254, 254, 254);
+        color: black;
+
+    }
+
+    nav details.select {
+        position: relative;
+    }
+
+    nav details.select summary {
+        cursor: pointer;
+        list-style: none;
+    }
+
+    nav details.select summary::-webkit-details-marker {
+        display: none;
+    }
+
+    nav details.select .submenu {
+        border-radius: 20px;
+        background-color: rgba(45, 44, 44, 0.511);
+        backdrop-filter: blur(50px);
+        min-width: 160px;
+        padding: 8px;
+        position: absolute;
+        top: calc(100% + 0px);
+        transform: translateX(-50%);
+        width: max-content;
+        z-index: 1;
+    }
+
+    nav details.select .subselect:hover,
+    nav details.select .subselect:focus-visible {
+        background: white;
+        color: black;
+        outline: none;
+    }
+
+    nav:hover {
+        transform: translateX(-50%) scale(130%);
+        transition: all .2s ease-in-out;
+    }
+
+
+#about {
+    margin-top: 120px;
+ 
+}
+
+.glassbox {
+    
+        border-radius: 20px;
+        margin: 40px;
+        padding: 20px;
+        color:white;
+        text-align: center;
+
+    /* transperent background*/
+        background-color: rgba(46, 46, 46, 0.266);
+        backdrop-filter: blur(20px);
+}
+
+.skillcontainer {
+    display: flex;
+    justify-content: center;
+}
+
+.skill-list {
+    display: inline-block;
+    margin: 0;
+    text-align: left;
+}
+
+.skill-category h2 {
+    margin: 20px 0 8px;
+}
+
+.skill {
+    padding: 5px 0;
+    font-size: large;
+}
+
+.contact-links {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(150, 196, 255, 0.25);
+  background: #dadee22e;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 650;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+  transform: scale(1.1);
+  border-color: rgba(173, 217, 255, 0.46);
+  background: #b8e2ff;
+  color: #04243b;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.contact-link:active {
+  transform: translateY(0);
+}
+
+
+.contact-link img {
+  width: 30px;
+  height: 30px;
+}

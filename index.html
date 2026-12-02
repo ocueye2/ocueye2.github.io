@@ -1,525 +1,389 @@
-
 <!DOCTYPE html>
-<html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Government Announces Moving Sidewalks | The Daily Deception</title>
+    <title>Carsons website</title>
+    <!-- Stylesheets -->
+    <link href="/media/css/main.css" rel="stylesheet" />
+    <link href="/media/css/projects.css" rel="stylesheet" />
+    <link href="/media/css/skills.css" rel="stylesheet" />
+    <link href="/media/css/services.css" rel="stylesheet" />
+    <link href="/media/css/contact.css" rel="stylesheet" />
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+    <link href="/media/favicon.png" rel="icon" type="image/x-icon">
+    <script src="/media/js/scroll.js"></script>
+    <script src="/media/js/nav.js" defer></script>
+    <script src="/media/js/skills.js" defer></script>
+    <script src="/media/js/websites.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg" crossorigin="anonymous"></script>
 
-:root {
-    --bg: #f4f1eb;
-    --paper: #fffefa;
-    --text: #202020;
-    --muted: #777;
-    --red: #c62828;
-    --border: #dedbd4;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.container {
-    max-width: 1150px;
-    margin: auto;
-    padding: 0 25px;
-}
-
-/* Disclaimer */
-
-.disclaimer {
-    background: #252525;
-    color: white;
-    text-align: center;
-    padding: 9px;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-/* Header */
-
-header {
-    background: var(--paper);
-    border-bottom: 1px solid var(--border);
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 0;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.logo {
-    text-align: center;
-    padding: 20px 0 25px;
-}
-
-.logo h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 6vw, 65px);
-    letter-spacing: -3px;
-}
-
-.logo p {
-    font-size: 10px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 32px;
-    border-top: 1px solid var(--border);
-    padding: 14px 0;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-nav a:hover {
-    color: var(--red);
-}
-
-/* Article */
-
-main {
-    padding-top: 35px;
-}
-
-.breadcrumb {
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 25px;
-}
-
-.breadcrumb a:hover {
-    color: var(--red);
-}
-
-.article-header {
-    max-width: 900px;
-    margin: auto;
-}
-
-.category {
-    color: var(--red);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-h2.headline {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(36px, 5vw, 62px);
-    line-height: 1.08;
-    letter-spacing: -1.5px;
-    margin-bottom: 20px;
-}
-
-.subtitle {
-    font-size: 19px;
-    line-height: 1.6;
-    color: var(--muted);
-    max-width: 800px;
-    margin-bottom: 25px;
-}
-
-.author {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 20px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 25px;
-}
-
-.avatar {
-    width: 43px;
-    height: 43px;
-    background: #252525;
-    color: white;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-}
-
-.author-info {
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-.author-info span {
-    color: var(--muted);
-}
-
-/* Hero image */
-
-.hero {
-    width: 100%;
-    height: clamp(250px, 50vw, 550px);
-    object-fit: cover;
-    display: block;
-}
-
-.caption {
-    font-size: 11px;
-    color: var(--muted);
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-/* Article layout */
-
-.article-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 720px) 280px;
-    justify-content: space-between;
-    gap: 60px;
-    margin: 35px auto 70px;
-    max-width: 1050px;
-}
-
-.article-body {
-    font-family: 'Playfair Display', serif;
-    font-size: 19px;
-    line-height: 1.85;
-}
-
-.article-body p {
-    margin-bottom: 25px;
-}
-
-.article-body h3 {
-    font-size: 28px;
-    margin: 35px 0 15px;
-}
-
-.article-body .lead {
-    font-size: 23px;
-    font-weight: 600;
-    line-height: 1.65;
-}
-
-.article-body blockquote {
-    border-left: 4px solid var(--red);
-    padding: 10px 25px;
-    margin: 35px 0;
-    font-size: 25px;
-    font-style: italic;
-    line-height: 1.5;
-}
-
-.article-body blockquote span {
-    display: block;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 15px;
-    font-style: normal;
-}
-
-/* Sidebar */
-
-.sidebar {
-    font-family: 'DM Sans', sans-serif;
-}
-
-.sidebar-box {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    padding: 20px;
-    margin-bottom: 25px;
-}
-
-.sidebar h3 {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 13px;
-    margin-bottom: 15px;
-}
-
-.sidebar-story {
-    margin-bottom: 20px;
-}
-
-.sidebar-story:last-child {
-    margin-bottom: 0;
-}
-
-.sidebar-story span {
-    color: var(--red);
-    font-size: 10px;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-.sidebar-story h4 {
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    line-height: 1.3;
-    margin-top: 5px;
-}
-
-/* Share */
-
-.share {
-    display: flex;
-    gap: 10px;
-    margin-top: 35px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-family: 'DM Sans', sans-serif;
-}
-
-.share button {
-    padding: 10px 16px;
-    border: 1px solid var(--border);
-    background: var(--paper);
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.share button:hover {
-    background: var(--red);
-    color: white;
-}
-
-/* Footer */
-
-footer {
-    background: var(--paper);
-    border-top: 1px solid var(--border);
-    text-align: center;
-    padding: 35px;
-    font-size: 11px;
-    color: var(--muted);
-}
-
-footer h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    color: var(--text);
-    margin-bottom: 10px;
-}
-
-@media(max-width: 800px) {
-    .article-layout {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    nav {
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-
-    .sidebar {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-}
-
-@media(max-width: 550px) {
-    .sidebar {
-        grid-template-columns: 1fr;
-    }
-
-    .topbar span:last-child {
-        display: none;
-    }
-
-    .article-body {
-        font-size: 17px;
-    }
-
-    .article-body .lead {
-        font-size: 20px;
-    }
-}
-</style>
+    <script>
+        console.log('"Inspect Element is not hacking"\n - Carson')
+    </script>
 </head>
 
 <body>
 
-<div class="disclaimer">
-    ⚠ SATIRICAL PUBLICATION — ALL STORIES ARE FICTIONAL
-</div>
-
-<header>
-    <div class="container">
-
-        <div class="topbar">
-            <span id="date"></span>
-            <span>INDEPENDENT NEWS & QUESTIONABLE JOURNALISM</span>
-        </div>
-
-        <div class="logo">
-            <h1>The Daily Deception</h1>
-            <p>All the news that isn't necessarily true</p>
-        </div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="#">Politics</a>
-            <a href="#">World</a>
-            <a href="#">Technology</a>
-            <a href="#">Science</a>
-            <a href="#">Entertainment</a>
-        </nav>
-
-    </div>
-</header>
-
-<main class="container">
-
-    <div class="breadcrumb">
-        <a href="index.html">Home</a> / Politics / Article
-    </div>
-
-    <section class="article-header">
-
-        <div class="category">National / Politics</div>
-
-        <h2 class="headline">
-           If you hate waffle houses or don't like it then you're racist and hate poor people.
-        </h2>
-
-        <p class="subtitle">
-            Its objectively true and your opinion is wrong
-        </p>
-
-        <div class="author">
-            <div class="avatar">J</div>
-            <div class="author-info">
-                <strong>Jonathan Fiction</strong><br>
-                <span>November 19, 2026 · 12:45 PM · 6 min read</span>
+    <nav>
+        <a href="#about" class="select">About</a>
+        <details class="select">
+            <summary> What I Do ↓</summary>
+            <div class="submenu">
+                <a href="#projects" class="subselect">Projects</a>
+                <a href="#skills" class="subselect">Skills</a>
+                <a href="#services" class="subselect">Services</a>
             </div>
-        </div>
+        </details>
+        <a href="#contact" class="select">Contact</a>
+    </nav>
 
+    <div id="about" class="glassbox">
+        <video muted="" autoplay="" loop="" src="/media/home.webm" width="100%">
+            a browser from this century is required
+        </video>
+    </div>
+
+    <section id="projects" class="glassbox" aria-labelledby="projects-heading">
+        <h1 id="projects-heading">Projects</h1>
+        <input id="project-search" type="search" name="search" placeholder="Search projects..." aria-label="Search projects"
+            hx-get="/projectsearch"
+            hx-trigger="keyup changed delay:300ms"
+            hx-target="#project-results">
+        <div class="project-grid" id="project-results">
+            
+    <a class="project" href="/project/0">
+    <img src="media/projects/heretothere.svg" alt="Here to There">
+    <h2>Here to There</h2>
+</a>
+
+    <a class="project" href="/project/1">
+    <img src="media/projects/vectorlogin.svg" alt="Vector Login">
+    <h2>Vector Login</h2>
+</a>
+
+    <a class="project" href="/project/2">
+    <img src="media/projects/hyprland.svg" alt="Ricefiles">
+    <h2>Ricefiles</h2>
+</a>
+
+    <a class="project" href="/project/3">
+    <img src="media/projects/qrcode.svg" alt="QR Code Generator">
+    <h2>QR Code Generator</h2>
+</a>
+
+    <a class="project" href="/project/4">
+    <img src="" alt="Coursefinder">
+    <h2>Coursefinder</h2>
+</a>
+
+    <a class="project" href="/project/5">
+    <img src="media/projects/gridfinder.svg" alt="Gridfinder">
+    <h2>Gridfinder</h2>
+</a>
+
+    <a class="project" href="/project/6">
+    <img src="media/projects/bidfta.jpg" alt="Bidfta Scraper">
+    <h2>Bidfta Scraper</h2>
+</a>
+
+    <a class="project" href="/project/7">
+    <img src="media/projects/homeassist.svg" alt="HomeTUI">
+    <h2>HomeTUI</h2>
+</a>
+
+    <a class="project" href="/project/8">
+    <img src="media/projects/localnotes.svg" alt="LocalNotes">
+    <h2>LocalNotes</h2>
+</a>
+
+    <a class="project" href="/project/9">
+    <img src="" alt="PCP">
+    <h2>PCP</h2>
+</a>
+
+    <a class="project" href="/project/10">
+    <img src="" alt="ModelShelf">
+    <h2>ModelShelf</h2>
+</a>
+
+    <a class="project" href="/project/11">
+    <img src="" alt="Website V4">
+    <h2>Website V4</h2>
+</a>
+
+    <a class="project" href="/project/12">
+    <img src="" alt="WebPy">
+    <h2>WebPy</h2>
+</a>
+
+    <a class="project" href="/project/13">
+    <img src="" alt="Wolbot">
+    <h2>Wolbot</h2>
+</a>
+
+    <a class="project" href="/project/14">
+    <img src="" alt="ReactorLogs">
+    <h2>ReactorLogs</h2>
+</a>
+
+        </div>
     </section>
 
-    <img class="hero"
-         src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1600"
-         alt="Newspapers">
+    <div id="skills" class="glassbox">
+        <h1 id="projects-heading">Skills</h1>
+        <input type="search" name="search"
+            hx-get="/skillsearch"
+            hx-trigger="keyup[event.target.value.trim().length > 0] changed delay:500ms"
+            hx-target="#search-results"
+            placeholder="Search skills...">
+        <div class="skillcontainer" id="search-results">
+            
+    <div class="quickskillfinder">
+        
+        <a href="#skill_Cloud &amp; Infrastructure" class="skillink">Cloud &amp; Infrastructure</a>
+        
+        <a href="#skill_DevOps &amp; Deployment" class="skillink">DevOps &amp; Deployment</a>
+        
+        <a href="#skill_Version Control" class="skillink">Version Control</a>
+        
+        <a href="#skill_Programming &amp; Web" class="skillink">Programming &amp; Web</a>
+        
+        <a href="#skill_Linux &amp; Systems" class="skillink">Linux &amp; Systems</a>
+        
+        <a href="#skill_Networking" class="skillink">Networking</a>
+        
+        <a href="#skill_Databases &amp; Backend" class="skillink">Databases &amp; Backend</a>
+        
+        <a href="#skill_Automation" class="skillink">Automation</a>
+        
+        <a href="#skill_3D &amp; Creative" class="skillink">3D &amp; Creative</a>
+        
+    </div>
+    
+        <section id="skill_Cloud &amp; Infrastructure" class="skillcategory">
+            <h1>Cloud &amp; Infrastructure</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">Kubernetes</li>
+                
+                    <li class="skill">Docker</li>
+                
+                    <li class="skill">Proxmox</li>
+                
+                    <li class="skill">VirtualBox</li>
+                
+                    <li class="skill">Container Orchestration</li>
+                
+                    <li class="skill">Virtualization</li>
+                
+                    <li class="skill">Infrastructure Management</li>
+                
+            </ul>
+        </section>
+    
+        <section id="skill_DevOps &amp; Deployment" class="skillcategory">
+            <h1>DevOps &amp; Deployment</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">CI/CD</li>
+                
+                    <li class="skill">GitHub Actions</li>
+                
+                    <li class="skill">Forgejo Actions</li>
+                
+                    <li class="skill">Infrastructure as Code</li>
+                
+                    <li class="skill">Linux Server Administration</li>
+                
+                    <li class="skill">Service Deployment</li>
+                
+                    <li class="skill">Monitoring</li>
+                
+            </ul>
+        </section>
+    
+        <section id="skill_Version Control" class="skillcategory">
+            <h1>Version Control</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">Git</li>
+                
+                    <li class="skill">GitHub</li>
+                
+                    <li class="skill">Gitea</li>
+                
+                    <li class="skill">Forgejo</li>
+                
+            </ul>
+        </section>
+    
+        <section id="skill_Programming &amp; Web" class="skillcategory">
+            <h1>Programming &amp; Web</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">Python</li>
+                
+                    <li class="skill">JavaScript</li>
+                
+                    <li class="skill">HTML</li>
+                
+                    <li class="skill">CSS</li>
+                
+                    <li class="skill">C++</li>
+                
+                    <li class="skill">Matlab</li>
+                
+                    <li class="skill">Bash</li>
+                
+                    <li class="skill">Lua</li>
+                
+                    <li class="skill">REST APIs</li>
+                
+                    <li class="skill">Web Development</li>
+                
+            </ul>
+        </section>
+    
+        <section id="skill_Linux &amp; Systems" class="skillcategory">
+            <h1>Linux &amp; Systems</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">Linux</li>
+                
+                    <li class="skill">Arch Linux</li>
+                
+                    <li class="skill">Debian</li>
+                
+                    <li class="skill">Alpine Linux</li>
+                
+                    <li class="skill">CachyOS</li>
+                
+                    <li class="skill">Linux Administration</li>
+                
+                    <li class="skill">Shell Scripting</li>
+                
+            </ul>
+        </section>
+    
+        <section id="skill_Networking" class="skillcategory">
+            <h1>Networking</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">TCP/IP</li>
+                
+                    <li class="skill">DNS</li>
+                
+                    <li class="skill">HTTP/HTTPS</li>
+                
+                    <li class="skill">Reverse Proxies</li>
+                
+                    <li class="skill">Network Configuration</li>
+                
+                    <li class="skill">Cloudflare Tunnel</li>
+                
+            </ul>
+        </section>
+    
+        <section id="skill_Databases &amp; Backend" class="skillcategory">
+            <h1>Databases &amp; Backend</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">SQLite</li>
+                
+                    <li class="skill">REST API Development</li>
+                
+                    <li class="skill">FastAPI</li>
+                
+                    <li class="skill">Flask</li>
+                
+                    <li class="skill">Backend Development</li>
+                
+            </ul>
+        </section>
+    
+        <section id="skill_Automation" class="skillcategory">
+            <h1>Automation</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">Python Automation</li>
+                
+                    <li class="skill">Shell Automation</li>
+                
+                    <li class="skill">Task Automation</li>
+                
+                    <li class="skill">Infrastructure Automation</li>
+                
+            </ul>
+        </section>
+    
+        <section id="skill_3D &amp; Creative" class="skillcategory">
+            <h1>3D &amp; Creative</h1>
+            <ul class="skill-list">
+                
+                    <li class="skill">Blender</li>
+                
+                    <li class="skill">3D Modeling</li>
+                
+                    <li class="skill">3D Rendering</li>
+                
+            </ul>
+        </section>
+    
 
-    <div class="caption">
-        Government officials present the proposed transportation plan. Photo: Fictional News Agency
+        </div>
     </div>
 
-    <div class="article-layout">
+    <section id="services" class="glassbox" aria-labelledby="services-heading">
+        <h2 class="websites-heading">Websites</h2>
+        <input id="website-search" type="search" placeholder="Search websites..." aria-label="Search websites">
+        <div class="website-grid" id="website-results">
+            <a class="website-card" href="https://stl.carsonmayn.com" target="_blank" rel="noopener noreferrer" data-search="stl site stl.carsonmayn.com">
+    <h3>STL Site</h3>
+    <p>stl.carsonmayn.com</p>
+    <span>Visit website →</span>
+</a><a class="website-card" href="https://up.carsonmayn.com" target="_blank" rel="noopener noreferrer" data-search="uptime site up.carsonmayn.com">
+    <h3>Uptime Site</h3>
+    <p>up.carsonmayn.com</p>
+    <span>Visit website →</span>
+</a><a class="website-card" href="https://git.carsonmayn.com" target="_blank" rel="noopener noreferrer" data-search="git server git.carsonmayn.com">
+    <h3>Git Server</h3>
+    <p>git.carsonmayn.com</p>
+    <span>Visit website →</span>
+</a>
+            <p class="website-empty" id="website-empty" hidden>No websites match that search.</p>
+        </div>
+    </section>
+    <div id="contact" class="glassbox">
+        <section class="contact-card" aria-labelledby="contact-heading">
+    <h1 id="contact-heading">Get in touch</h1>
+    <p>Have a question or want to work together?</p>
+    
+    <aside class="contact-panel contact-panel--links" aria-labelledby="contact-social-title">
+      <h2 id="contact-social-title" class="contact-heading">Find me online</h2>
+      <p class="contact-copy">Reach out directly or connect through one of these platforms.</p>
 
-        <article class="article-body">
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:carson@carsonmayn.com">
+          <img src="/media/icons/email.svg" alt="" aria-hidden="true">
+          <p>Carson@Carsonmayn.com</p>
+        </a>
 
-           <p>Waffle houses carries a negative connotation and often describes exaggerated or showy behavior
+        <a class="contact-link" href="https://www.linkedin.com/in/carson-maynard-55a37a374/" target="_blank" rel="noopener noreferrer">
+          <img src="/media/icons/linkedin.svg" alt="" aria-hidden="true">
+          <p>Carson Maynard</p>
+        </a>
 
-We’re trying to a convince a means of trying to appear more important, intelligent, cultured, or valuable than you really are
-
-.We are in times where poverty and economic crisis is at hand. That's why it's culturally correct to support and love waffle houses that support those communities in times where we need joy and happiness. That's where we need a waffle house. Waffle house is seen as a bad place by many and constantly overlooked, but when you need a place to go and nothing else is there for you, waffle house is. 
-
-Cash’s photos show us that waffle houses aren't put in places that are the most populated, that have the best views, or will get you the best customers. It's where reality kicks in and shows that there's always good in the midst of dark times. 
-
-Overall, if you hate waffle house or don't like it then you're racist and hate poor people.
-</p>
-<audio controls>
-  <source src="/media/New Recording 3.m4a" type="audio/mpeg">
-  Your browser does not support the audio tag.
-</audio>
-
-        </article>
-
-        <aside class="sidebar">
-
-            <div class="sidebar-box">
-                <h3>Related Stories</h3>
-
-                <div class="sidebar-story">
-                    <span>Technology</span>
-                    <h4>Scientists Discover Computers Work Better When Nobody Is Watching</h4>
-                </div>
-
-                <div class="sidebar-story">
-                    <span>World</span>
-                    <h4>Entire Country Agrees to Take a Five-Minute Nap</h4>
-                </div>
-
-                <div class="sidebar-story">
-                    <span>Science</span>
-                    <h4>Study Finds 99% of People Have No Idea What They're Doing</h4>
-                </div>
-            </div>
-
-            <div class="sidebar-box">
-                <h3>About This Publication</h3>
-                <p style="font-size:13px;line-height:1.8;color:#777;">
-                    The Daily Deception is a fictional satirical
-                    publication. Our stories are created for
-                    entertainment and are not real news.
-                </p>
-            </div>
-
-        </aside>
-
+        <a class="contact-link" href="https://github.com/ocueye2" target="_blank" rel="noopener noreferrer">
+          <img src="/media/icons/github.svg" alt="" aria-hidden="true">
+           <p>Ocueye2</p>
+        </a>
+        <a class="contact-link" href="https://git.carsonmayn.com/carson" target="_blank" rel="noopener noreferrer">
+          <img src="/media/icons/gitea.svg" alt="" aria-hidden="true">
+           <p>Carson</p>
+        </a>
+      </div>
+    </aside>
+</section>
     </div>
 
-</main>
-
-<footer>
-    <h2>The Daily Deception</h2>
-    <p>© 2026 The Daily Deception. All stories are fictional.</p>
-    <p style="margin-top:10px;">Not responsible for any beliefs formed while reading this website.</p>
-</footer>
-
-<script>
-document.getElementById("date").textContent =
-    new Date().toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-    });
-
-function shareArticle() {
-    if (navigator.share) {
-        navigator.share({
-            title: document.title,
-            url: window.location.href
-        });
-    } else {
-        navigator.clipboard.writeText(window.location.href);
-        alert("Article link copied!");
-    }
-}
-</script>
 
 </body>
-</html>
